@@ -37,8 +37,8 @@ the cost of excess weight.
 Across 2,761 cleaned records, the median smoker pays 4.7 times the median non-smoker
 ($34,780 vs $7,345), and the gap holds at every age. A compact log-linear model with
 an explicit smoking × BMI interaction explains about three quarters of the variation
-in charges on held-out data (R² = 0.76), while region and number of children add
-little.
+in charges: mean R² = 0.78 (SD 0.04) across 10-fold cross-validation, with every fold
+between 0.69 and 0.84. Region and number of children add little.
 
 **Status:** Completed (October 2026)
 
@@ -46,9 +46,9 @@ little.
 
 ## What I will improve next
 
-1. Replace the single hold-out split with 10-fold cross-validation so the error
-   estimate is not an artefact of one lucky split.
-2. Test a gradient-boosted model against the linear baseline and report both, since
-   the current model under-predicts the most expensive policies.
+1. Test a gradient-boosted model against the linear baseline under the same 10-fold
+   protocol, so the comparison is like for like.
+2. Report prediction error by charge decile, to quantify how far the model
+   under-predicts the most expensive policies.
 3. Add a sensitivity analysis for the eleven dropped records instead of discarding
    them silently.
