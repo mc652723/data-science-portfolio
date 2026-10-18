@@ -1,5 +1,5 @@
 ---
-title: XIE AN — Data Science Portfolio
+title: Data Science Portfolio
 layout: page
 ---
 
