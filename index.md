@@ -44,6 +44,34 @@ between 0.69 and 0.84. Region and number of children add little.
 
 **Repository:** [mc652723/data-science-project](https://github.com/mc652723/data-science-project)
 
+### When Do US Domestic Flights Run Late?
+
+**Research question:** During the scheduled day, when do departure delays concentrate,
+and how much do they vary by carrier and by origin airport?
+
+![Share of departures delayed by scheduled hour](assets/flight_delays_by_hour.png)
+
+**What the visualization shows.** Delay is not spread evenly across the day — it builds.
+At 06:00 only 5.2 per cent of departures leave at least fifteen minutes late; by 20:00
+the figure is 26.3 per cent. Evening flights (18:00–20:59) are late 25.5 per cent of the
+time against 5.8 per cent for the early morning, which is the signature of a schedule
+that reuses the same aircraft from morning to night.
+
+![Delay rate by month and scheduled hour](assets/flight_delays_month_hour.png)
+
+**The pattern repeats in every month.** The month-by-hour map shows the same
+morning-to-evening gradient in January and in July, so the build-up follows the daily
+schedule rather than the season; summer simply sits a little higher on the same gradient.
+
+Across 26,498 operated flights the network average is 17.1 per cent, with a mean delay of
+10.4 minutes. Carriers differ by more than a factor of two — from 13.0 per cent to 25.3
+per cent late — and origin airports differ as well (JFK 23.2 per cent), but neither
+spread is as large as the spread across the hours of the day.
+
+**Status:** Completed (November 2026)
+
+**Repository:** [mc652723/us-flight-delay-analysis](https://github.com/mc652723/us-flight-delay-analysis)
+
 ## What I will improve next
 
 1. Test a gradient-boosted model against the linear baseline under the same 10-fold
