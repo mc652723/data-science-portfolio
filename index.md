@@ -1,5 +1,5 @@
 ---
-title: Data Science Portfolio
+title: Portfolio
 layout: page
 ---
 
@@ -10,100 +10,63 @@ taking CISC7204 Data Science. I work in Python with pandas, NumPy and Matplotlib
 and I care about analyses that another person can run from the README without asking
 me a single question.
 
+Each project below has its own page, a repository folder with the notebook that
+produces every figure, and a README that states what the data cannot support.
+
 ## Technical skills
 
 - **Languages:** Python, SQL, Markdown
 - **Data analysis:** pandas, NumPy — cleaning, group comparisons, exploratory analysis
-- **Visualisation:** Matplotlib — scatter, grouped bar, diagnostic plots
+- **Visualisation:** Matplotlib — scatter, grouped bar, heat map, diagnostic plots
 - **Modelling:** linear regression in log space, interaction terms, train/test evaluation
 - **Workflow:** Git, GitHub, JupyterLab, reproducible project structure
 
-## Project showcase
+## Projects
 
-### What Drives Medical Insurance Charges?
+### 1. What Drives Medical Insurance Charges?
 
-**Research question:** Which policyholder attributes are associated with annual
-medical insurance charges, and how does smoking status change the relationship
-between body mass index (BMI) and cost?
+*Which policyholder attributes are associated with annual charges, and how does smoking
+change the effect of BMI?*
 
-![Charges versus BMI, split by smoking status](assets/charges_vs_bmi_by_smoker.png)
+[![Charges versus BMI, split by smoking status](assets/charges_vs_bmi_by_smoker.png)](medical-insurance.html)
 
-**What the visualization shows.** The same BMI increase costs almost nothing for a
-non-smoker and a great deal for a smoker. Fitted slopes are +$76 per BMI point for
-non-smokers against +$1,471 for smokers, and the correlation between BMI and charges
-is 0.08 versus 0.81. Smoking is not merely an additive risk factor — it multiplies
-the cost of excess weight.
+Smoking is the dominant factor — a 4.7× gap in median charges — and BMI only raises cost
+for smokers: each BMI point adds $1,471 for a smoker and $76 for a non-smoker.
 
-Across 2,761 cleaned records, the median smoker pays 4.7 times the median non-smoker
-($34,780 vs $7,345), and the gap holds at every age. A compact log-linear model with
-an explicit smoking × BMI interaction explains about three quarters of the variation
-in charges: mean R² = 0.78 (SD 0.04) across 10-fold cross-validation, with every fold
-between 0.69 and 0.84. Region and number of children add little.
+**[Read the full project →](medical-insurance.html)**
 
-**Status:** Completed (October 2026)
+---
 
-**Repository:** [projects/medical-insurance](https://github.com/mc652723/data-science-project/tree/main/projects/medical-insurance)
+### 2. When Do US Domestic Flights Run Late?
 
-### When Do US Domestic Flights Run Late?
+*When do departure delays concentrate during the day, and how much do they vary by
+carrier and airport?*
 
-**Research question:** During the scheduled day, when do departure delays concentrate,
-and how much do they vary by carrier and by origin airport?
+[![Delay by scheduled hour](assets/flight_delays_by_hour.png)](flight-delays.html)
 
-![Share of departures delayed by scheduled hour](assets/flight_delays_by_hour.png)
+Delay builds from 5.3% at 06:00 to 26.3% at 20:00, and the same gradient appears in
+every month of the sample — the schedule, not the season.
 
-**What the visualization shows.** Delay is not spread evenly across the day — it builds.
-At 06:00 only 5.2 per cent of departures leave at least fifteen minutes late; by 20:00
-the figure is 26.3 per cent. Evening flights (18:00–20:59) are late 25.5 per cent of the
-time against 5.8 per cent for the early morning, which is the signature of a schedule
-that reuses the same aircraft from morning to night.
+**[Read the full project →](flight-delays.html)**
 
-![Delay rate by month and scheduled hour](assets/flight_delays_month_hour.png)
+---
 
-**The pattern repeats in every month.** The month-by-hour map shows the same
-morning-to-evening gradient in January and in July, so the build-up follows the daily
-schedule rather than the season; summer simply sits a little higher on the same gradient.
+### 3. Did US Car Sales Fall in Recessions?
 
-Across 26,498 operated flights the network average is 17.1 per cent, with a mean delay of
-10.4 minutes. Carriers differ by more than a factor of two — from 13.0 per cent to 25.3
-per cent late — and origin airports differ as well (JFK 23.2 per cent), but neither
-spread is as large as the spread across the hours of the day.
+*How do car sales behave in recessions, and do the usual macro indicators track them?*
 
-**Status:** Completed (November 2026)
+[![Monthly car sales with recessions shaded](assets/car_sales_recessions.png)](auto-sales.html)
 
-**Repository:** [projects/flight-delays](https://github.com/mc652723/data-science-project/tree/main/projects/flight-delays)
+Recession months average 5,458 units against 14,774 in normal months, and sports and
+executive cars fall furthest (−76% and −75%) while super-minis fall least (−46%).
 
-### Did US Car Sales Fall in Recessions?
-
-**Research question:** How do US automobile sales behave during recessions, and do the
-usual macro indicators — unemployment, GDP growth and consumer confidence — track the
-same swings?
-
-![Monthly car sales with recessions shaded](assets/car_sales_recessions.png)
-
-**What the visualization shows.** Recession months sit visibly below the rest of the
-series, and the rebound afterwards is quick. Across 528 months from 1980 to 2023, normal
-months average 14,774 units against 5,458 in recession months — a 2.7× gap.
-
-![Mean sales by vehicle type in and out of recession](assets/car_sales_by_type.png)
-
-**Not every category falls equally.** Sports cars (−76%) and executive cars (−75%) lose
-the most in a recession, super-minis the least (−46%): the discretionary end of the range
-goes first.
-
-The individual macro indicators are weaker than the recession flag itself — the strongest
-monthly correlation is unemployment at about −0.23, and GDP, growth and confidence all
-sit below 0.1 in absolute value. That gap is the finding: the label captures the episode
-while any single monthly indicator is a noisy proxy for it.
-
-**Status:** Completed (November 2026)
-
-**Repository:** [projects/auto-sales](https://github.com/mc652723/data-science-project/tree/main/projects/auto-sales)
+**[Read the full project →](auto-sales.html)**
 
 ## What I will improve next
 
-1. Test a gradient-boosted model against the linear baseline under the same 10-fold
+1. Validate the flight-delay gradient on a single year, because the 1987–2020 pool mixes
+   carriers that no longer exist.
+2. Test a gradient-boosted model against the insurance regression under the same 10-fold
    protocol, so the comparison is like for like.
-2. Report prediction error by charge decile, to quantify how far the model
-   under-predicts the most expensive policies.
-3. Add a sensitivity analysis for the eleven dropped records instead of discarding
-   them silently.
+3. Detrend the car-sales series before correlating it with the macro indicators, so the
+   coefficients describe a relationship rather than a shared drift.

@@ -2,3 +2,7 @@ title: XIE AN — Data Science Portfolio
 description: Data science projects by XIE AN (MC652723), University of Macau.
 theme: minima
 markdown: kramdown
+header_pages:
+  - medical-insurance.md
+  - flight-delays.md
+  - auto-sales.md
