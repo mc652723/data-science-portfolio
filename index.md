@@ -42,7 +42,7 @@ between 0.69 and 0.84. Region and number of children add little.
 
 **Status:** Completed (October 2026)
 
-**Repository:** [mc652723/data-science-project](https://github.com/mc652723/data-science-project)
+**Repository:** [projects/medical-insurance](https://github.com/mc652723/data-science-project/tree/main/projects/medical-insurance)
 
 ### When Do US Domestic Flights Run Late?
 
@@ -70,7 +70,34 @@ spread is as large as the spread across the hours of the day.
 
 **Status:** Completed (November 2026)
 
-**Repository:** [mc652723/us-flight-delay-analysis](https://github.com/mc652723/us-flight-delay-analysis)
+**Repository:** [projects/flight-delays](https://github.com/mc652723/data-science-project/tree/main/projects/flight-delays)
+
+### Did US Car Sales Fall in Recessions?
+
+**Research question:** How do US automobile sales behave during recessions, and do the
+usual macro indicators — unemployment, GDP growth and consumer confidence — track the
+same swings?
+
+![Monthly car sales with recessions shaded](assets/car_sales_recessions.png)
+
+**What the visualization shows.** Recession months sit visibly below the rest of the
+series, and the rebound afterwards is quick. Across 528 months from 1980 to 2023, normal
+months average 14,774 units against 5,458 in recession months — a 2.7× gap.
+
+![Mean sales by vehicle type in and out of recession](assets/car_sales_by_type.png)
+
+**Not every category falls equally.** Sports cars (−76%) and executive cars (−75%) lose
+the most in a recession, super-minis the least (−46%): the discretionary end of the range
+goes first.
+
+The individual macro indicators are weaker than the recession flag itself — the strongest
+monthly correlation is unemployment at about −0.23, and GDP, growth and confidence all
+sit below 0.1 in absolute value. That gap is the finding: the label captures the episode
+while any single monthly indicator is a noisy proxy for it.
+
+**Status:** Completed (November 2026)
+
+**Repository:** [projects/auto-sales](https://github.com/mc652723/data-science-project/tree/main/projects/auto-sales)
 
 ## What I will improve next
 
