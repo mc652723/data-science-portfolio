@@ -62,6 +62,23 @@ executive cars fall furthest (−76% and −75%) while super-minis fall least (�
 
 **[Read the full project →](auto-sales.html)**
 
+---
+
+### 4. Mapping Taxi Demand in Jinan *(team project)*
+
+*Which temporal and spatial regularities shape taxi travel in Jinan, and how can they be
+shown to a non-technical audience?*
+
+[![Dashboard](assets/taxi_dashboard.png)](taxi-dashboard.html)
+
+243 million GPS fixes from about 7,400 taxis became a trip table, a hotspot map and an
+offline dashboard. Boarding demand is two orders of magnitude denser in the centre, and the
+17:00 trough is a shift change rather than weaker demand.
+
+Six-person coursework project; I was the team scribe from week 2.
+
+**[Read the full project →](taxi-dashboard.html)**
+
 ## What I will improve next
 
 1. Validate the flight-delay gradient on a single year, because the 1987–2020 pool mixes
