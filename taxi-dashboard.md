@@ -63,9 +63,10 @@ into one cluster**, which is equivalent to no clustering at all.
 
 [![Weekday and weekend profile](assets/taxi_weekday_weekend.png)](assets/taxi_weekday_weekend.png)
 
-**The 17:00 trough is supply-side.** Fewer taxis are in service at the shift change, not
-fewer passengers; the dip is far deeper on weekdays than at weekends. Reading it as a
-demand pattern would be a serious misinterpretation.
+**The 17:00 dip — cause untested.** Weekday trips fall to 7,567 at 17:00 against 9,512 at
+the weekend, so the dip is sharper on a working day. The usual explanation is the driver
+shift change, but **this file counts recorded trips only** and carries no measure of how many
+taxis were in service, so the explanation stays a hypothesis rather than a finding.
 
 One more methodological point is worth stating: correlating hourly demand with humidity
 gives a strong negative coefficient, but **the sign reverses once the within-day cycle is
@@ -75,12 +76,30 @@ rain is made.
 
 ## Limitation
 
-Map matching is point-level rather than trajectory-level, so per-segment speeds are not
-estimated and the travel-speed analysis was dropped as unsupportable. Street names come from
-today's road network while the travel data are from 2013, so places rebuilt since then can
-be mislabelled. The dashboard reads pre-computed CSVs, so it demonstrates the pipeline's
-output rather than running it live; the 1.4 GB of processed data is not in the repository,
-and `data/README.md` records what each file is and where it comes from.
+The map shows **where people got into a taxi, not where they tried and failed**: unmet
+demand is invisible in recorded trips, so a sparse area is not evidence that nobody wanted a
+ride there. Map matching is point-level rather than trajectory-level, so per-segment speeds
+are not estimated and the travel-speed analysis was dropped as unsupportable. Street names
+come from today's road network while the travel data are from 2013, so places rebuilt since
+then can be mislabelled. The dashboard reads pre-computed CSVs, so it demonstrates the
+pipeline's output rather than running it live; the 1.4 GB of processed data is not in the
+repository, and `data/README.md` records what each file is and where it comes from.
+
+## Peer review
+
+A classmate reviewed this page and the summary on the home page. They read the research
+question the same way it is stated above, found the 100 m grid map the clearest piece, and
+pointed out the unmet-demand limitation we had under-stated. Their suggested change was to
+relabel the "shift change" annotation as **"17:00 dip — cause untested"** and use the same
+wording on the home page, because testing it would need driver schedules or another measure
+of taxis in service.
+
+All three points were accepted. The chart is now regenerated from
+`data/hourly_trips_week.csv` by `analysis/weekly_profile.py` instead of being pasted from the
+team deck, and the limitation above was added in the same pass.
+
+**Commit that addresses it:**
+[`8760a14`](https://github.com/mc652723/data-science-project/commit/8760a14)
 
 ## Run it
 

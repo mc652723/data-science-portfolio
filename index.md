@@ -73,7 +73,8 @@ shown to a non-technical audience?*
 
 243 million GPS fixes from about 7,400 taxis became a trip table, a hotspot map and an
 offline dashboard. Boarding demand is two orders of magnitude denser in the centre, and the
-17:00 trough is a shift change rather than weaker demand.
+17:00 dip is sharper on weekdays — cause untested, since the data carry no count of taxis
+in service.
 
 Six-person coursework project; I was the team scribe from week 2.
 
@@ -87,3 +88,5 @@ Six-person coursework project; I was the team scribe from week 2.
    protocol, so the comparison is like for like.
 3. Detrend the car-sales series before correlating it with the macro indicators, so the
    coefficients describe a relationship rather than a shared drift.
+4. Test the taxi project's 17:00 dip against a measure of taxis in service, because the
+   current data cannot separate supply from demand — the point a classmate raised in review.
